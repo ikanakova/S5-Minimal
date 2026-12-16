@@ -2,12 +2,12 @@
 
 A minimalist digital watch face for Garmin watches with MIP displays, inspired by the Suunto 5. Designed for reliability, battery life and readability.
 
-<p align="center">
-  <img src="docs/images/s5-minimal-enduro3-preview.png" alt="S5 Minimal on Garmin Enduro 3 - AI-generated illustration" width="400">
-  <img src="docs/images/s5-minimal-olive-dark.png" alt="S5 Minimal Olive theme - Connect IQ simulator screenshot" width="220">
+<p align="left">
+  <img src="docs/images/s5-minimal-enduro3-preview.png" alt="S5 Minimal on Garmin Enduro 3 - AI-generated illustration" height="280">
+  <img src="docs/images/s5-minimal-olive-dark.png" alt="S5 Minimal Olive theme - Connect IQ simulator screenshot" height="280">
 </p>
 
-*Left: AI-generated product illustration. Right: actual Connect IQ simulator screenshot.*
+<sup><sub>*Left: AI-generated product illustration. Right: actual Connect IQ simulator screenshot.*</sub></sup>
 
 ## Features
 
