@@ -1,0 +1,11 @@
+# Store every file byte for byte, without line-ending normalization.
+# The repository intentionally mixes LF (generated fonts) and CRLF (strings, tools). Generated assets and
+# their SHA-256 records must stay identical on every checkout.
+* -text
+
+# Binary assets: no conversion, no textual diff or merge.
+*.png binary
+*.ttf binary
+*.otf binary
+*.prg binary
+*.iq binary

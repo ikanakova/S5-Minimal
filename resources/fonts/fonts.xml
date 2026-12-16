@@ -1,0 +1,6 @@
+<fonts>
+    <font id="TimeFont" filename="time.fnt" antialias="true" />
+    <font id="DayFont" filename="day.fnt" antialias="true" />
+    <font id="SmallFont" filename="small.fnt" antialias="true" />
+    <font id="LabelFont" filename="label.fnt" antialias="true" />
+</fonts>

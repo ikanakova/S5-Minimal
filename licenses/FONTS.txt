@@ -1,0 +1,12 @@
+Fonts used to build the bitmap fonts in resources/fonts
+=======================================================
+
+The watch face bitmap fonts (time, day, small, label) are raster derivatives of:
+
+- Saira Extra Condensed Light  - license: SairaExtraCondensed-OFL.txt
+- Saira Condensed Regular      - license: SairaCondensed-OFL.txt
+
+Both are licensed under the SIL Open Font License 1.1 (Copyright 2016 The Saira
+Project Authors, reserved font name "Saira"). The derived bitmap fonts are
+therefore named neutrally (time, day, small, label) and the license texts are
+shipped with the project. The fonts are not sold on their own.

@@ -1,0 +1,86 @@
+<resources>
+    <strings>
+        <string id="AppName">S5 Minimal</string>
+
+        <!-- Date labels (drawn with the bitmap label font; keep generator charset in sync). -->
+        <string id="Wd1">Sun</string>
+        <string id="Wd2">Mon</string>
+        <string id="Wd3">Tue</string>
+        <string id="Wd4">Wed</string>
+        <string id="Wd5">Thu</string>
+        <string id="Wd6">Fri</string>
+        <string id="Wd7">Sat</string>
+        <string id="Mo1">January</string>
+        <string id="Mo2">February</string>
+        <string id="Mo3">March</string>
+        <string id="Mo4">April</string>
+        <string id="Mo5">May</string>
+        <string id="Mo6">June</string>
+        <string id="Mo7">July</string>
+        <string id="Mo8">August</string>
+        <string id="Mo9">September</string>
+        <string id="Mo10">October</string>
+        <string id="Mo11">November</string>
+        <string id="Mo12">December</string>
+
+        <!-- Bottom field labels (bitmap label font). -->
+        <string id="FldSteps">Steps</string>
+        <string id="FldBodyBattery">Body Battery</string>
+        <string id="FldHeartRate">Heart rate</string>
+        <string id="FldDistanceKm">Distance km</string>
+        <string id="FldDistanceMi">Distance mi</string>
+        <string id="FldNotifications">Notifications</string>
+
+        <!-- Number formatting: decimal separator; thousands separator is derived from it. -->
+        <string id="DecSep">.</string>
+
+        <!-- Connect IQ mobile app settings (resources/settings/settings.xml). -->
+        <string id="MenuTheme">Color theme</string>
+        <string id="MenuLightBackground">White background (preset themes)</string>
+        <string id="MenuField">Bottom field</string>
+        <string id="MenuSeconds">Seconds</string>
+        <string id="MenuRing">Battery ring</string>
+
+        <string id="ThemeEnduro">Olive</string>
+        <string id="ThemeFenix">Orange</string>
+        <string id="ThemeNeutral">Neutral</string>
+        <string id="ThemeCustom">Custom</string>
+
+        <string id="RolePrimary">Custom theme: primary color</string>
+        <string id="RoleSecondary">Custom theme: secondary color</string>
+        <string id="RoleTertiary">Custom theme: tertiary color</string>
+        <string id="RoleBackground">Custom theme: background</string>
+
+        <string id="OptSteps">Steps</string>
+        <string id="OptBodyBattery">Body Battery</string>
+        <string id="OptHeartRate">Heart rate</string>
+        <string id="OptDistance">Distance</string>
+        <string id="OptNotifications">Notifications</string>
+        <string id="OptNone">None</string>
+
+        <string id="Col1">Black</string>
+        <string id="Col2">Dark gray</string>
+        <string id="Col3">Silver</string>
+        <string id="Col4">White</string>
+        <string id="Col5">Red</string>
+        <string id="Col6">Coral</string>
+        <string id="Col7">Orange</string>
+        <string id="Col8">Amber</string>
+        <string id="Col9">Yellow</string>
+        <string id="Col10">Lime</string>
+        <string id="Col11">Olive</string>
+        <string id="Col12">Dark olive</string>
+        <string id="Col13">Green</string>
+        <string id="Col14">Mint</string>
+        <string id="Col15">Teal</string>
+        <string id="Col16">Cyan</string>
+        <string id="Col17">Sky blue</string>
+        <string id="Col18">Blue</string>
+        <string id="Col19">Navy</string>
+        <string id="Col20">Violet</string>
+        <string id="Col21">Purple</string>
+        <string id="Col22">Magenta</string>
+        <string id="Col23">Pink</string>
+        <string id="Col24">Brown</string>
+    </strings>
+</resources>

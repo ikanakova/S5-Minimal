@@ -1,0 +1,46 @@
+# Build output (Connect IQ)
+/bin/
+/build/
+/out/
+/gen/
+/mir/
+/external-mir/
+/internal-mir/
+*-settings.json
+*.prg
+*.prg.debug.xml
+*.iq
+
+# Signing keys and credentials - never commit them
+*.der
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+developer_key
+developer_key*
+.env
+.env.*
+
+# Local editor and SDK settings
+.vscode/
+.idea/
+*.code-workspace
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.log
+*.swp
+*~
+
+# Operating system files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Node.js (the development tools are dependency-free)
+node_modules/

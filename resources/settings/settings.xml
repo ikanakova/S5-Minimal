@@ -1,0 +1,147 @@
+<resources>
+    <!-- Connect IQ mobile app settings. Property ids and defaults are defined in properties/properties.xml. -->
+    <settings>
+        <setting propertyKey="@Properties.ThemeId" title="@Strings.MenuTheme">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.ThemeEnduro</listEntry>
+                <listEntry value="1">@Strings.ThemeFenix</listEntry>
+                <listEntry value="2">@Strings.ThemeNeutral</listEntry>
+                <listEntry value="3">@Strings.ThemeCustom</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.LightBackground" title="@Strings.MenuLightBackground">
+            <settingConfig type="boolean"/>
+        </setting>
+
+        <!-- Custom theme colors: exact values of the 64-color MIP palette, as 0xRRGGBB decimal numbers. -->
+        <setting propertyKey="@Properties.ColorPrimary" title="@Strings.RolePrimary">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Col1</listEntry>
+                <listEntry value="5592405">@Strings.Col2</listEntry>
+                <listEntry value="11184810">@Strings.Col3</listEntry>
+                <listEntry value="16777215">@Strings.Col4</listEntry>
+                <listEntry value="16711680">@Strings.Col5</listEntry>
+                <listEntry value="16733525">@Strings.Col6</listEntry>
+                <listEntry value="16733440">@Strings.Col7</listEntry>
+                <listEntry value="16755200">@Strings.Col8</listEntry>
+                <listEntry value="16776960">@Strings.Col9</listEntry>
+                <listEntry value="11206400">@Strings.Col10</listEntry>
+                <listEntry value="11184725">@Strings.Col11</listEntry>
+                <listEntry value="5592320">@Strings.Col12</listEntry>
+                <listEntry value="65280">@Strings.Col13</listEntry>
+                <listEntry value="65450">@Strings.Col14</listEntry>
+                <listEntry value="43690">@Strings.Col15</listEntry>
+                <listEntry value="65535">@Strings.Col16</listEntry>
+                <listEntry value="43775">@Strings.Col17</listEntry>
+                <listEntry value="22015">@Strings.Col18</listEntry>
+                <listEntry value="170">@Strings.Col19</listEntry>
+                <listEntry value="11163135">@Strings.Col20</listEntry>
+                <listEntry value="5570730">@Strings.Col21</listEntry>
+                <listEntry value="16711935">@Strings.Col22</listEntry>
+                <listEntry value="16733610">@Strings.Col23</listEntry>
+                <listEntry value="11162880">@Strings.Col24</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.ColorSecondary" title="@Strings.RoleSecondary">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Col1</listEntry>
+                <listEntry value="5592405">@Strings.Col2</listEntry>
+                <listEntry value="11184810">@Strings.Col3</listEntry>
+                <listEntry value="16777215">@Strings.Col4</listEntry>
+                <listEntry value="16711680">@Strings.Col5</listEntry>
+                <listEntry value="16733525">@Strings.Col6</listEntry>
+                <listEntry value="16733440">@Strings.Col7</listEntry>
+                <listEntry value="16755200">@Strings.Col8</listEntry>
+                <listEntry value="16776960">@Strings.Col9</listEntry>
+                <listEntry value="11206400">@Strings.Col10</listEntry>
+                <listEntry value="11184725">@Strings.Col11</listEntry>
+                <listEntry value="5592320">@Strings.Col12</listEntry>
+                <listEntry value="65280">@Strings.Col13</listEntry>
+                <listEntry value="65450">@Strings.Col14</listEntry>
+                <listEntry value="43690">@Strings.Col15</listEntry>
+                <listEntry value="65535">@Strings.Col16</listEntry>
+                <listEntry value="43775">@Strings.Col17</listEntry>
+                <listEntry value="22015">@Strings.Col18</listEntry>
+                <listEntry value="170">@Strings.Col19</listEntry>
+                <listEntry value="11163135">@Strings.Col20</listEntry>
+                <listEntry value="5570730">@Strings.Col21</listEntry>
+                <listEntry value="16711935">@Strings.Col22</listEntry>
+                <listEntry value="16733610">@Strings.Col23</listEntry>
+                <listEntry value="11162880">@Strings.Col24</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.ColorTertiary" title="@Strings.RoleTertiary">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Col1</listEntry>
+                <listEntry value="5592405">@Strings.Col2</listEntry>
+                <listEntry value="11184810">@Strings.Col3</listEntry>
+                <listEntry value="16777215">@Strings.Col4</listEntry>
+                <listEntry value="16711680">@Strings.Col5</listEntry>
+                <listEntry value="16733525">@Strings.Col6</listEntry>
+                <listEntry value="16733440">@Strings.Col7</listEntry>
+                <listEntry value="16755200">@Strings.Col8</listEntry>
+                <listEntry value="16776960">@Strings.Col9</listEntry>
+                <listEntry value="11206400">@Strings.Col10</listEntry>
+                <listEntry value="11184725">@Strings.Col11</listEntry>
+                <listEntry value="5592320">@Strings.Col12</listEntry>
+                <listEntry value="65280">@Strings.Col13</listEntry>
+                <listEntry value="65450">@Strings.Col14</listEntry>
+                <listEntry value="43690">@Strings.Col15</listEntry>
+                <listEntry value="65535">@Strings.Col16</listEntry>
+                <listEntry value="43775">@Strings.Col17</listEntry>
+                <listEntry value="22015">@Strings.Col18</listEntry>
+                <listEntry value="170">@Strings.Col19</listEntry>
+                <listEntry value="11163135">@Strings.Col20</listEntry>
+                <listEntry value="5570730">@Strings.Col21</listEntry>
+                <listEntry value="16711935">@Strings.Col22</listEntry>
+                <listEntry value="16733610">@Strings.Col23</listEntry>
+                <listEntry value="11162880">@Strings.Col24</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.ColorBackground" title="@Strings.RoleBackground">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.Col1</listEntry>
+                <listEntry value="5592405">@Strings.Col2</listEntry>
+                <listEntry value="11184810">@Strings.Col3</listEntry>
+                <listEntry value="16777215">@Strings.Col4</listEntry>
+                <listEntry value="16711680">@Strings.Col5</listEntry>
+                <listEntry value="16733525">@Strings.Col6</listEntry>
+                <listEntry value="16733440">@Strings.Col7</listEntry>
+                <listEntry value="16755200">@Strings.Col8</listEntry>
+                <listEntry value="16776960">@Strings.Col9</listEntry>
+                <listEntry value="11206400">@Strings.Col10</listEntry>
+                <listEntry value="11184725">@Strings.Col11</listEntry>
+                <listEntry value="5592320">@Strings.Col12</listEntry>
+                <listEntry value="65280">@Strings.Col13</listEntry>
+                <listEntry value="65450">@Strings.Col14</listEntry>
+                <listEntry value="43690">@Strings.Col15</listEntry>
+                <listEntry value="65535">@Strings.Col16</listEntry>
+                <listEntry value="43775">@Strings.Col17</listEntry>
+                <listEntry value="22015">@Strings.Col18</listEntry>
+                <listEntry value="170">@Strings.Col19</listEntry>
+                <listEntry value="11163135">@Strings.Col20</listEntry>
+                <listEntry value="5570730">@Strings.Col21</listEntry>
+                <listEntry value="16711935">@Strings.Col22</listEntry>
+                <listEntry value="16733610">@Strings.Col23</listEntry>
+                <listEntry value="11162880">@Strings.Col24</listEntry>
+            </settingConfig>
+        </setting>
+
+        <setting propertyKey="@Properties.BottomField" title="@Strings.MenuField">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.OptSteps</listEntry>
+                <listEntry value="1">@Strings.OptBodyBattery</listEntry>
+                <listEntry value="2">@Strings.OptHeartRate</listEntry>
+                <listEntry value="3">@Strings.OptDistance</listEntry>
+                <listEntry value="5">@Strings.OptNotifications</listEntry>
+                <listEntry value="4">@Strings.OptNone</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.ShowSeconds" title="@Strings.MenuSeconds">
+            <settingConfig type="boolean"/>
+        </setting>
+        <setting propertyKey="@Properties.ShowRing" title="@Strings.MenuRing">
+            <settingConfig type="boolean"/>
+        </setting>
+    </settings>
+</resources>

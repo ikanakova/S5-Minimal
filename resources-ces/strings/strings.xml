@@ -1,0 +1,82 @@
+<resources>
+    <strings>
+        <string id="AppName">S5 Minimal</string>
+
+        <string id="Wd1">Ne</string>
+        <string id="Wd2">Po</string>
+        <string id="Wd3">Út</string>
+        <string id="Wd4">St</string>
+        <string id="Wd5">Čt</string>
+        <string id="Wd6">Pá</string>
+        <string id="Wd7">So</string>
+        <string id="Mo1">ledna</string>
+        <string id="Mo2">února</string>
+        <string id="Mo3">března</string>
+        <string id="Mo4">dubna</string>
+        <string id="Mo5">května</string>
+        <string id="Mo6">června</string>
+        <string id="Mo7">července</string>
+        <string id="Mo8">srpna</string>
+        <string id="Mo9">září</string>
+        <string id="Mo10">října</string>
+        <string id="Mo11">listopadu</string>
+        <string id="Mo12">prosince</string>
+
+        <string id="FldSteps">Kroky</string>
+        <string id="FldBodyBattery">Body Battery</string>
+        <string id="FldHeartRate">Tep</string>
+        <string id="FldDistanceKm">Vzdálenost km</string>
+        <string id="FldDistanceMi">Vzdálenost mi</string>
+        <string id="FldNotifications">Oznámení</string>
+
+        <string id="DecSep">,</string>
+
+        <string id="MenuTheme">Barevné téma</string>
+        <string id="MenuLightBackground">Bílé pozadí (předvolená témata)</string>
+        <string id="MenuField">Spodní pole</string>
+        <string id="MenuSeconds">Sekundy</string>
+        <string id="MenuRing">Kruh baterie</string>
+
+        <string id="ThemeEnduro">Olivové</string>
+        <string id="ThemeFenix">Oranžové</string>
+        <string id="ThemeNeutral">Neutrální</string>
+        <string id="ThemeCustom">Vlastní</string>
+
+        <string id="RolePrimary">Vlastní téma: primární barva</string>
+        <string id="RoleSecondary">Vlastní téma: sekundární barva</string>
+        <string id="RoleTertiary">Vlastní téma: terciární barva</string>
+        <string id="RoleBackground">Vlastní téma: pozadí</string>
+
+        <string id="OptSteps">Kroky</string>
+        <string id="OptBodyBattery">Body Battery</string>
+        <string id="OptHeartRate">Tep</string>
+        <string id="OptDistance">Vzdálenost</string>
+        <string id="OptNotifications">Oznámení</string>
+        <string id="OptNone">Prázdné</string>
+
+        <string id="Col1">Černá</string>
+        <string id="Col2">Tmavě šedá</string>
+        <string id="Col3">Stříbrná</string>
+        <string id="Col4">Bílá</string>
+        <string id="Col5">Červená</string>
+        <string id="Col6">Korálová</string>
+        <string id="Col7">Oranžová</string>
+        <string id="Col8">Jantarová</string>
+        <string id="Col9">Žlutá</string>
+        <string id="Col10">Limetková</string>
+        <string id="Col11">Olivová</string>
+        <string id="Col12">Tmavě olivová</string>
+        <string id="Col13">Zelená</string>
+        <string id="Col14">Mátová</string>
+        <string id="Col15">Tyrkysová</string>
+        <string id="Col16">Azurová</string>
+        <string id="Col17">Nebeská modrá</string>
+        <string id="Col18">Modrá</string>
+        <string id="Col19">Námořnická</string>
+        <string id="Col20">Fialová</string>
+        <string id="Col21">Purpurová</string>
+        <string id="Col22">Magenta</string>
+        <string id="Col23">Růžová</string>
+        <string id="Col24">Hnědá</string>
+    </strings>
+</resources>

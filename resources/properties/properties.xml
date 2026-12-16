@@ -1,0 +1,16 @@
+<resources>
+    <properties>
+        <!-- 0 Olive, 1 Orange, 2 Neutral, 3 Custom -->
+        <property id="ThemeId" type="number">0</property>
+        <property id="LightBackground" type="boolean">false</property>
+        <!-- Custom colors as 0xRRGGBB decimal values: AAAA55, FFFFFF, 555555, 000000 -->
+        <property id="ColorPrimary" type="number">11184725</property>
+        <property id="ColorSecondary" type="number">16777215</property>
+        <property id="ColorTertiary" type="number">5592405</property>
+        <property id="ColorBackground" type="number">0</property>
+        <!-- 0 Steps, 1 Body Battery, 2 Heart rate, 3 Distance, 4 None, 5 Notifications -->
+        <property id="BottomField" type="number">0</property>
+        <property id="ShowSeconds" type="boolean">true</property>
+        <property id="ShowRing" type="boolean">true</property>
+    </properties>
+</resources>
