@@ -4,9 +4,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
-### 0.9.0 — first public beta (publication pending)
+### 0.9.1 — public beta update (publication pending)
 
-The signed production package has been built and verified for both supported devices. Publication as *S5 Minimal (Beta)* in the Connect IQ Store is pending. The same production application identity is planned for the stable 1.0.0 release.
+#### Changed
+
+- The Olive theme is replaced by Green, which is now the default. Installations using Olive switch to Green automatically.
+- The Custom theme offers 12 clearly distinguishable colors instead of 24. Yellow and Pink have new values, and Yellow Green replaces Olive.
+- Saved colors that are no longer offered are replaced by the closest available color. If this would make text hard to read, black or white is used instead.
+
+#### Fixed
+
+- Labels in the Custom theme could appear broken on the watch display when the text and background colors were too close, for example dark gray on black. These labels now use a solid font variant.
+
+#### Development tools
+
+- The font generator creates and verifies the additional `label-solid` font.
+
+#### Validation
+
+- Simulator only: a regression of 116 scenarios per device before the color changes, followed by targeted tests of the colors, saved settings and rendering. One known check on fēnix 7 Pro still fails; it concerns an unspecified distance between the date and the battery ring and is unchanged from 0.9.0.
+- The new colors and the corrected labels have not yet been verified on a physical watch.
+
+### 0.9.0 — first public beta
+
+The signed production package has been built and verified for both supported devices and published as *S5 Minimal (Beta)* in the Connect IQ Store. The same production application identity is planned for the stable 1.0.0 release.
 
 #### Added
 

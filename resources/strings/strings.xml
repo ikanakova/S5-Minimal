@@ -41,7 +41,7 @@
         <string id="MenuSeconds">Seconds</string>
         <string id="MenuRing">Battery ring</string>
 
-        <string id="ThemeEnduro">Olive</string>
+        <string id="ThemeEnduro">Green</string>
         <string id="ThemeFenix">Orange</string>
         <string id="ThemeNeutral">Neutral</string>
         <string id="ThemeCustom">Custom</string>
@@ -59,28 +59,16 @@
         <string id="OptNone">None</string>
 
         <string id="Col1">Black</string>
-        <string id="Col2">Dark gray</string>
+        <string id="Col2">Dark Gray</string>
         <string id="Col3">Silver</string>
         <string id="Col4">White</string>
         <string id="Col5">Red</string>
-        <string id="Col6">Coral</string>
         <string id="Col7">Orange</string>
-        <string id="Col8">Amber</string>
         <string id="Col9">Yellow</string>
-        <string id="Col10">Lime</string>
-        <string id="Col11">Olive</string>
-        <string id="Col12">Dark olive</string>
+        <string id="Col11">Yellow Green</string>
         <string id="Col13">Green</string>
-        <string id="Col14">Mint</string>
-        <string id="Col15">Teal</string>
         <string id="Col16">Cyan</string>
-        <string id="Col17">Sky blue</string>
         <string id="Col18">Blue</string>
-        <string id="Col19">Navy</string>
-        <string id="Col20">Violet</string>
-        <string id="Col21">Purple</string>
-        <string id="Col22">Magenta</string>
         <string id="Col23">Pink</string>
-        <string id="Col24">Brown</string>
     </strings>
 </resources>

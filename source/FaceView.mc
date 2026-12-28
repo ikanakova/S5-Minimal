@@ -37,10 +37,13 @@ class FaceView extends WatchUi.WatchFace {
     hidden var mDayFont = null;
     hidden var mSmallFont = null;
     hidden var mLabelFont = null;
+    // Label fonts of the weekday/field label and of the month; see labelFontFor().
+    hidden var mTertiaryLabelFont = null;
+    hidden var mPrimaryLabelFont = null;
     hidden var mDigits as Array<String> = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
     // Colors and options copied from the settings in applySettings().
-    hidden var mPrimary = 0xAAAA55;
+    hidden var mPrimary = 0x00FF00;
     hidden var mSecondary = 0xFFFFFF;
     hidden var mTertiary = 0x555555;
     hidden var mBackground = 0x000000;
@@ -201,6 +204,8 @@ class FaceView extends WatchUi.WatchFace {
         mTertiary = p[Config.ROLE_TERTIARY];
         mBackground = p[Config.ROLE_BACKGROUND];
         mTrack = p[Config.ROLE_TRACK];
+        mTertiaryLabelFont = labelFontFor(mTertiary);
+        mPrimaryLabelFont = labelFontFor(mPrimary);
         mShowRing = mSettings.showRing;
         mShowSecondsSetting = mSettings.showSeconds;
         mField = mSettings.bottomField;
@@ -214,6 +219,19 @@ class FaceView extends WatchUi.WatchFace {
         mDirtyTime = true;
         mDirtyDate = true;
         mDirtyField = true;
+    }
+
+    // The MIP frame buffer has four levels per color channel, so an anti-aliased edge needs at least one level
+    // between the text and the background. Without it (e.g. dark gray on black) the partially covered pixels are
+    // lost and the thin label strokes break up; such colors use the solid variant with identical metrics.
+    hidden function labelFontFor(color as Number) {
+        for (var shift = 0; shift <= 16; shift += 8) {
+            var diff = ((color >> shift) & 0xFF) - ((mBackground >> shift) & 0xFF);
+            if (diff > 0x55 || diff < -0x55) {
+                return mLabelFont;
+            }
+        }
+        return WatchUi.loadResource(Rez.Fonts.LabelSolidFont);
     }
 
     hidden function loadString(id) as String {
@@ -453,9 +471,9 @@ class FaceView extends WatchUi.WatchFace {
         dc.setColor(mSecondary, Graphics.COLOR_TRANSPARENT);
         dc.drawText(mDayX, mDayY, mDayFont, mDayStr, Graphics.TEXT_JUSTIFY_LEFT);
         dc.setColor(mTertiary, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(mLabelsX, mWeekdayY, mLabelFont, mWeekdayStr, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(mLabelsX, mWeekdayY, mTertiaryLabelFont, mWeekdayStr, Graphics.TEXT_JUSTIFY_LEFT);
         dc.setColor(mPrimary, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(mLabelsX, mMonthY, mLabelFont, mMonthStr, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(mLabelsX, mMonthY, mPrimaryLabelFont, mMonthStr, Graphics.TEXT_JUSTIFY_LEFT);
 
         dc.drawText(mTimeX, mTimeY, mTimeFont, mHourStr, Graphics.TEXT_JUSTIFY_LEFT);
         dc.setColor(mSecondary, Graphics.COLOR_TRANSPARENT);
@@ -467,7 +485,7 @@ class FaceView extends WatchUi.WatchFace {
 
         if (mField != Config.FIELD_NONE) {
             dc.setColor(mTertiary, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(mLabelX, mLabelY, mLabelFont, mFieldLabel, Graphics.TEXT_JUSTIFY_LEFT);
+            dc.drawText(mLabelX, mLabelY, mTertiaryLabelFont, mFieldLabel, Graphics.TEXT_JUSTIFY_LEFT);
             dc.setColor(mSecondary, Graphics.COLOR_TRANSPARENT);
             dc.drawText(mValueX, mValueY, mSmallFont, mFieldValue, Graphics.TEXT_JUSTIFY_LEFT);
         }

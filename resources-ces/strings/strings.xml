@@ -37,7 +37,7 @@
         <string id="MenuSeconds">Sekundy</string>
         <string id="MenuRing">Kruh baterie</string>
 
-        <string id="ThemeEnduro">Olivové</string>
+        <string id="ThemeEnduro">Zelené</string>
         <string id="ThemeFenix">Oranžové</string>
         <string id="ThemeNeutral">Neutrální</string>
         <string id="ThemeCustom">Vlastní</string>
@@ -59,24 +59,12 @@
         <string id="Col3">Stříbrná</string>
         <string id="Col4">Bílá</string>
         <string id="Col5">Červená</string>
-        <string id="Col6">Korálová</string>
         <string id="Col7">Oranžová</string>
-        <string id="Col8">Jantarová</string>
         <string id="Col9">Žlutá</string>
-        <string id="Col10">Limetková</string>
-        <string id="Col11">Olivová</string>
-        <string id="Col12">Tmavě olivová</string>
+        <string id="Col11">Žlutozelená</string>
         <string id="Col13">Zelená</string>
-        <string id="Col14">Mátová</string>
-        <string id="Col15">Tyrkysová</string>
         <string id="Col16">Azurová</string>
-        <string id="Col17">Nebeská modrá</string>
         <string id="Col18">Modrá</string>
-        <string id="Col19">Námořnická</string>
-        <string id="Col20">Fialová</string>
-        <string id="Col21">Purpurová</string>
-        <string id="Col22">Magenta</string>
         <string id="Col23">Růžová</string>
-        <string id="Col24">Hnědá</string>
     </strings>
 </resources>

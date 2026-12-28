@@ -70,8 +70,8 @@ Exit codes: `0` all checks passed, `1` verification failed, `2` usage error, `3`
 Run regeneration only when a font change has been approved. Verify the result with `--check` afterwards.
 
 ```text
-node tools/generate-fonts.js --all                 # all four fonts and fonts.xml
-node tools/generate-fonts.js --only label          # selected fonts only (comma separated: time,day,small,label)
+node tools/generate-fonts.js --all                 # all fonts and fonts.xml
+node tools/generate-fonts.js --only label          # selected fonts only (comma separated: time,day,small,label,label-solid)
 node tools/generate-fonts.js --all --report out/font-report.txt
 ```
 
@@ -79,12 +79,13 @@ Behaviour of the write modes:
 
 - All fonts are always built in memory, and every check runs first.
 - Files are written only if all checks pass. The files written are the selected `.fnt` and `.png` files, plus `fonts.xml` with `--all`.
-- `fonts.xml` is written only in explicit `--all` mode. `--only` never writes it, even when all four font names are listed. In `--only` mode `fonts.xml` is verified instead.
+- `fonts.xml` is written only in explicit `--all` mode. `--only` never writes it, even when all font names are listed. In `--only` mode `fonts.xml` is verified instead.
 - `--only` accepts each font name at most once. A duplicate name, for example `--only time,time`, is a usage error (exit `2`), and nothing is written.
 - Fonts that are not selected are verified, not written.
 - Generated `.fnt` and `fonts.xml` files use LF line endings.
 - `source/FontData.mc` is maintained by hand and is never written. When the generator reports a constant mismatch, update the file manually and run `--check` again.
-- If the label strings in `resources*/strings/strings.xml` gain new characters, regenerate the label font with `--only label`.
+- If the label strings in `resources*/strings/strings.xml` gain new characters, regenerate both label fonts with `--only label,label-solid`.
+- `label-solid` contains the same glyphs, atlas layout and metrics as `label`, reduced to fully opaque pixels (at least 1/3 coverage).
 
 ### Report file
 

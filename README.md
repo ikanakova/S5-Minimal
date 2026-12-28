@@ -4,7 +4,7 @@ A minimalist digital watch face for Garmin watches with MIP displays, inspired b
 
 <p align="left">
   <img src="docs/images/s5-minimal-enduro3-preview.png" alt="S5 Minimal on Garmin Enduro 3 - AI-generated illustration" height="280">
-  <img src="docs/images/s5-minimal-olive-dark.png" alt="S5 Minimal Olive theme - Connect IQ simulator screenshot" height="280">
+  <img src="docs/images/s5-minimal-green-dark.png" alt="S5 Minimal Green theme - Connect IQ simulator screenshot" height="280">
 </p>
 
 <sup><sub>*Left: AI-generated product illustration. Right: actual Connect IQ simulator screenshot.*</sub></sup>
@@ -13,7 +13,7 @@ A minimalist digital watch face for Garmin watches with MIP displays, inspired b
 
 - 12/24-hour time, optional seconds, date and battery ring.
 - Configurable data field: Steps, Body Battery, Heart rate, Distance, Notifications or None.
-- Olive, Orange and Neutral themes with optional white backgrounds, plus a Custom theme.
+- Green, Orange and Neutral themes with optional white backgrounds, plus a Custom theme.
 - English and Czech localization.
 - Settings via the Garmin Connect IQ mobile app.
 - No advertisements, telemetry or network communication. See [Privacy](PRIVACY.md).
@@ -23,9 +23,9 @@ A minimalist digital watch face for Garmin watches with MIP displays, inspired b
 | Device | Validation |
 |---|---|
 | Garmin Enduro 3 (primary) | Simulator regression |
-| Garmin fēnix 7 Pro | Basic simulator testing |
+| Garmin fēnix 7 Pro | Simulator regression |
 
-**Version 0.9.0 (beta)** has been built and the release package verified for both devices. Physical-device validation is still pending. A stable 1.0.0 release is planned after hardware validation.
+**Version 0.9.1 (beta)** is the current version. Physical-device validation is still in progress. A stable 1.0.0 release is planned after hardware validation.
 
 **Connect IQ Store:** S5 Minimal (Beta) — link to be added when available.
 

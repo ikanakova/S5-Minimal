@@ -1,6 +1,6 @@
 # Saira font inputs
 
-These files are the unmodified source fonts used by `../generate-fonts.js` to produce the bitmap fonts in `resources/fonts` (`time`, `day`, `small`, `label`). They are development inputs only and are not compiled into the application.
+These files are the unmodified source fonts used by `../generate-fonts.js` to produce the bitmap fonts in `resources/fonts` (`time`, `day`, `small`, `label`, `label-solid`). They are development inputs only and are not compiled into the application.
 
 | File | Family / style | Version | Size (bytes) | SHA-256 |
 |---|---|---|---:|---|
@@ -15,4 +15,4 @@ Copyright 2016 The Saira Project Authors (omnibus.type@gmail.com), with reserved
 
 Both fonts are licensed under the SIL Open Font License, Version 1.1. The license texts are `SairaExtraCondensed-OFL.txt` and `SairaCondensed-OFL.txt` in this directory. They are byte-identical to the copies in `licenses/`, which also cover the derived bitmap fonts shipped with the application.
 
-The TTF files are redistributed unmodified. The derived bitmap fonts use neutral names (`time`, `day`, `small` and `label`) and do not use the reserved font name.
+The TTF files are redistributed unmodified. The derived bitmap fonts use neutral names (`time`, `day`, `small`, `label` and `label-solid`) and do not use the reserved font name.

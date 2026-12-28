@@ -24,20 +24,20 @@ module Config {
     const ROLE_TRACK = 4;
 
     // Preset palettes: [primary, secondary, tertiary, background]; indexed by theme id.
-    // Theme ids keep their original names: ENDURO is shown as Olive, FENIX as Orange.
+    // Theme ids keep their original names: ENDURO is shown as Green, FENIX as Orange.
     const DARK_THEMES = [
-        [0xAAAA55, 0xFFFFFF, 0xAAAAAA, 0x000000],
+        [0x00FF00, 0xFFFFFF, 0xAAAAAA, 0x000000],
         [0xFF5500, 0xFFFFFF, 0xAAAAAA, 0x000000],
         [0xFFFFFF, 0xFFFFFF, 0xAAAAAA, 0x000000]
     ];
 
     // Variants for the white background (tertiary texts in dark gray).
     const LIGHT_THEMES = [
-        [0x555500, 0x000000, 0x555555, 0xFFFFFF],
+        [0x005500, 0x000000, 0x555555, 0xFFFFFF],
         [0xAA5500, 0x000000, 0x555555, 0xFFFFFF],
         [0x000000, 0x000000, 0x555555, 0xFFFFFF]
     ];
 
     // Colors selectable for the custom theme are listed in resources/settings/settings.xml (exact values
-    // of the 64-color MIP palette).
+    // of the 64-color MIP palette); AppSettings.supportedColor() must accept the same values.
 }
