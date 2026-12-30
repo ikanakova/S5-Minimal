@@ -1,11 +1,11 @@
 using Toybox.ActivityMonitor;
 using Toybox.Complications;
 import Toybox.Lang;
-using Toybox.System;
 
-// Reads the bottom-field data on demand: once per minute from the view and after a Complications
-// notification. Steps, distance and the notification count are read only in that minute refresh. Body Battery and heart rate are always read from the system complication; the single
-// subscription only signals changes, so a missed notification never keeps a value past the next minute.
+// Reads the bottom-field data on demand: once per minute from the view and, in active mode, after a Complications
+// notification. Steps, distance and the notification count are read only in that minute refresh. Body Battery and
+// heart rate are always read from the system complication; the single subscription only signals changes. It exists
+// only between start() and stop(), so in low-power mode no notification runs any code between the minute updates.
 class DataSource {
     const PLACEHOLDER = "--";
 
@@ -19,7 +19,7 @@ class DataSource {
     function initialize() {
     }
 
-    // Selects the displayed field; re-subscribes only when it changes while the face is shown.
+    // Selects the displayed field; re-subscribes only when it changes while notifications are active.
     function setField(field) as Void {
         if (field == mField) {
             return;
@@ -63,8 +63,9 @@ class DataSource {
         mChanged = true;
     }
 
-    // Returns the display text of a field; PLACEHOLDER when the data is unavailable.
-    function valueText(field, statute, decSep, thouSep) as String {
+    // Returns the display text of a field; PLACEHOLDER when the data is unavailable. The device settings are needed
+    // only for the notification count, which is read only in the minute refresh.
+    function valueText(field, deviceSettings, statute, decSep, thouSep) as String {
         if (field == Config.FIELD_STEPS) {
             var steps = null;
             try {
@@ -81,12 +82,7 @@ class DataSource {
             return distanceText(statute, decSep, thouSep);
         }
         if (field == Config.FIELD_NOTIFICATIONS) {
-            var count = null;
-            try {
-                count = System.getDeviceSettings().notificationCount;
-            } catch (ex) {
-                count = null;
-            }
+            var count = deviceSettings == null ? null : deviceSettings.notificationCount;
             if (count instanceof Lang.Number && count >= 0) {
                 return count.toString();
             }

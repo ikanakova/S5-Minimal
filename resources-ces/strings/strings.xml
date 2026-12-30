@@ -32,20 +32,14 @@
         <string id="DecSep">,</string>
 
         <string id="MenuTheme">Barevné téma</string>
-        <string id="MenuLightBackground">Bílé pozadí (předvolená témata)</string>
         <string id="MenuField">Spodní pole</string>
-        <string id="MenuSeconds">Sekundy</string>
+        <string id="MenuSeconds">Sekundy (jen v aktivním režimu)</string>
         <string id="MenuRing">Kruh baterie</string>
 
-        <string id="ThemeEnduro">Zelené</string>
-        <string id="ThemeFenix">Oranžové</string>
-        <string id="ThemeNeutral">Neutrální</string>
-        <string id="ThemeCustom">Vlastní</string>
-
-        <string id="RolePrimary">Vlastní téma: primární barva</string>
-        <string id="RoleSecondary">Vlastní téma: sekundární barva</string>
-        <string id="RoleTertiary">Vlastní téma: terciární barva</string>
-        <string id="RoleBackground">Vlastní téma: pozadí</string>
+        <string id="ThemeGreen">Zelené</string>
+        <string id="ThemeOrange">Oranžové</string>
+        <string id="ThemeNeutralDark">Neutrální tmavé</string>
+        <string id="ThemeNeutralLight">Neutrální světlé</string>
 
         <string id="OptSteps">Kroky</string>
         <string id="OptBodyBattery">Body Battery</string>
@@ -53,18 +47,5 @@
         <string id="OptDistance">Vzdálenost</string>
         <string id="OptNotifications">Oznámení</string>
         <string id="OptNone">Prázdné</string>
-
-        <string id="Col1">Černá</string>
-        <string id="Col2">Tmavě šedá</string>
-        <string id="Col3">Stříbrná</string>
-        <string id="Col4">Bílá</string>
-        <string id="Col5">Červená</string>
-        <string id="Col7">Oranžová</string>
-        <string id="Col9">Žlutá</string>
-        <string id="Col11">Žlutozelená</string>
-        <string id="Col13">Zelená</string>
-        <string id="Col16">Azurová</string>
-        <string id="Col18">Modrá</string>
-        <string id="Col23">Růžová</string>
     </strings>
 </resources>

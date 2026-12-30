@@ -1,12 +1,14 @@
-using Toybox.Lang;
+import Toybox.Lang;
 
 // Shared constants of the configuration model.
 module Config {
-    const THEME_ENDURO = 0;
-    const THEME_FENIX = 1;
-    const THEME_NEUTRAL = 2;
-    const THEME_CUSTOM = 3;
-    const THEME_COUNT = 4;
+    // Stored theme ids. Id 3 was the Custom theme up to 0.9.1; it is only read for the migration in AppSettings
+    // and must not be reused.
+    const THEME_GREEN = 0;
+    const THEME_ORANGE = 1;
+    const THEME_NEUTRAL_DARK = 2;
+    const THEME_LEGACY_CUSTOM = 3;
+    const THEME_NEUTRAL_LIGHT = 4;
 
     const FIELD_STEPS = 0;
     const FIELD_BODY_BATTERY = 1;
@@ -20,24 +22,26 @@ module Config {
     const ROLE_SECONDARY = 1;
     const ROLE_TERTIARY = 2;
     const ROLE_BACKGROUND = 3;
-    // Derived from the background (not configurable): divider lines and the inactive battery ring.
+    // Divider lines and the inactive part of the battery ring.
     const ROLE_TRACK = 4;
 
-    // Preset palettes: [primary, secondary, tertiary, background]; indexed by theme id.
-    // Theme ids keep their original names: ENDURO is shown as Green, FENIX as Orange.
-    const DARK_THEMES = [
-        [0x00FF00, 0xFFFFFF, 0xAAAAAA, 0x000000],
-        [0xFF5500, 0xFFFFFF, 0xAAAAAA, 0x000000],
-        [0xFFFFFF, 0xFFFFFF, 0xAAAAAA, 0x000000]
-    ];
+    // Theme colors indexed by role, exact values of the 64-color MIP palette. Text differs from the background by at
+    // least two palette levels, which the anti-aliased label font needs on the display.
+    const COLORS_GREEN = [0x00FF00, 0xFFFFFF, 0xAAAAAA, 0x000000, 0x555555] as Array<Number>;
+    const COLORS_ORANGE = [0xFF5500, 0xFFFFFF, 0xAAAAAA, 0x000000, 0x555555] as Array<Number>;
+    const COLORS_NEUTRAL_DARK = [0xFFFFFF, 0xFFFFFF, 0xAAAAAA, 0x000000, 0x555555] as Array<Number>;
+    const COLORS_NEUTRAL_LIGHT = [0x000000, 0x000000, 0x555555, 0xFFFFFF, 0xAAAAAA] as Array<Number>;
 
-    // Variants for the white background (tertiary texts in dark gray).
-    const LIGHT_THEMES = [
-        [0x005500, 0x000000, 0x555555, 0xFFFFFF],
-        [0xAA5500, 0x000000, 0x555555, 0xFFFFFF],
-        [0x000000, 0x000000, 0x555555, 0xFFFFFF]
-    ];
-
-    // Colors selectable for the custom theme are listed in resources/settings/settings.xml (exact values
-    // of the 64-color MIP palette); AppSettings.supportedColor() must accept the same values.
+    function themeColors(themeId as Number) as Array<Number> {
+        switch (themeId) {
+            case THEME_ORANGE:
+                return COLORS_ORANGE;
+            case THEME_NEUTRAL_DARK:
+                return COLORS_NEUTRAL_DARK;
+            case THEME_NEUTRAL_LIGHT:
+                return COLORS_NEUTRAL_LIGHT;
+            default:
+                return COLORS_GREEN;
+        }
+    }
 }

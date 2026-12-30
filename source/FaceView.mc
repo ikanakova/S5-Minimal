@@ -7,12 +7,15 @@ using Toybox.WatchUi;
 
 // Minimal digital watch face: date, time with seconds, one data field and a battery ring.
 //
-// Drawing model: onUpdate() draws the complete face; onPartialUpdate() redraws only the two seconds
-// digits inside a tight clip. Data are refreshed once per minute; layout only when its inputs change.
+// Update model: the system calls onUpdate() every second in active (high-power) mode and once per minute in low-power
+// mode. Seconds are shown only in active mode; there are no partial updates, so no code runs between the minutes in
+// low-power mode. The platform does not guarantee that the display content survives between updates, therefore every
+// update draws the complete face. Everything else is computed only when its input changes: data once per minute and
+// positions when a text, a setting or the display size changes.
 // The time uses a fixed digit grid like a classic digital watch: every digit has its own cell and the
 // grid depends only on the seconds setting, so neither the time nor the divider lines ever move.
 // Supported displays (280x280 and 260x260) share the same pixel density, so fonts and gaps keep the same
-// pixel sizes everywhere; only the center and the ring radius follow the display size (see updateLayout).
+// pixel sizes everywhere; only the center and the ring radius follow the display size (see onLayout).
 class FaceView extends WatchUi.WatchFace {
     // Vertical gap (px) between the flat digit edges of the time and the divider lines.
     const LINE_GAP = 12;
@@ -24,8 +27,6 @@ class FaceView extends WatchUi.WatchFace {
     const LABEL_TOP_GAP = 9;
     // Gap (px) between the label baseline and the value's flat top.
     const LABEL_VALUE_GAP = 7;
-    // Safety margin (px) around the seconds ink for anti-aliased edge pixels.
-    const CLIP_PAD = 2;
     const RING_WIDTH = 4;
     const RING_MARGIN = 4;
 
@@ -37,20 +38,20 @@ class FaceView extends WatchUi.WatchFace {
     hidden var mDayFont = null;
     hidden var mSmallFont = null;
     hidden var mLabelFont = null;
-    // Label fonts of the weekday/field label and of the month; see labelFontFor().
-    hidden var mTertiaryLabelFont = null;
-    hidden var mPrimaryLabelFont = null;
     hidden var mDigits as Array<String> = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
     // Colors and options copied from the settings in applySettings().
     hidden var mPrimary = 0x00FF00;
     hidden var mSecondary = 0xFFFFFF;
-    hidden var mTertiary = 0x555555;
+    hidden var mTertiary = 0xAAAAAA;
     hidden var mBackground = 0x000000;
     hidden var mTrack = 0x555555;
     hidden var mShowRing = true;
-    hidden var mShowSecondsSetting = true;
+    hidden var mShowSeconds = true;
     hidden var mField = Config.FIELD_STEPS;
+
+    // A watch face starts in active mode; the system reports every later change (see setActive).
+    hidden var mActive = true;
 
     // Cached data (updated once per minute).
     hidden var mStamp = -1;
@@ -67,22 +68,11 @@ class FaceView extends WatchUi.WatchFace {
     hidden var mStatute = false;
     hidden var mDecSep = ".";
     hidden var mThouSep = ",";
-    hidden var mSweep = 0.0;
-
-    // Seconds state. Partial updates stay disabled after a power budget violation until the face restarts.
-    hidden var mPartialSupported = false;
-    hidden var mSleeping = false;
-    hidden var mPowerExceeded = false;
-    hidden var mSecVisible = false;
-
-    // Dirty flags for the layout parts.
-    hidden var mDirtyTime = true;
-    hidden var mDirtyDate = true;
-    hidden var mDirtyField = true;
+    hidden var mBatteryPct = 0;
+    // End angle (degrees, 0 = 3 o'clock) of the remaining capacity in the battery ring.
+    hidden var mRingEnd = 90;
 
     // Cached layout (absolute pixel positions).
-    hidden var mWidth = 0;
-    hidden var mHeight = 0;
     hidden var mCx = 0;
     hidden var mCy = 0;
     hidden var mRingRadius = 0;
@@ -95,10 +85,6 @@ class FaceView extends WatchUi.WatchFace {
     hidden var mMinX = 0;
     hidden var mSecX = 0;
     hidden var mSecY = 0;
-    hidden var mClipX = 0;
-    hidden var mClipY = 0;
-    hidden var mClipW = 0;
-    hidden var mClipH = 0;
     hidden var mDayX = 0;
     hidden var mDayY = 0;
     hidden var mLabelsX = 0;
@@ -113,15 +99,49 @@ class FaceView extends WatchUi.WatchFace {
         WatchFace.initialize();
         mSettings = settings;
         mData = new DataSource();
-        mPartialSupported = Toybox.WatchUi.WatchFace has :onPartialUpdate;
     }
 
+    // Loads the fonts and computes the positions that depend only on the display size and the font metrics.
     function onLayout(dc) as Void {
-        loadFonts();
+        if (mTimeFont == null) {
+            mTimeFont = WatchUi.loadResource(Rez.Fonts.TimeFont);
+            mDayFont = WatchUi.loadResource(Rez.Fonts.DayFont);
+            mSmallFont = WatchUi.loadResource(Rez.Fonts.SmallFont);
+            mLabelFont = WatchUi.loadResource(Rez.Fonts.LabelFont);
+        }
+        var w = dc.getWidth();
+        var h = dc.getHeight();
+        mCx = w / 2;
+        mCy = h / 2;
+        mRingRadius = (w < h ? w : h) / 2 - RING_MARGIN;
+
+        // Equal gaps above and below the flat digit edges of the time; the seconds share its flat top.
+        var flatTop = mCy - FontData.TIME_FLAT_H / 2;
+        mTopLineY = flatTop - LINE_GAP - 1;
+        mBottomLineY = flatTop + FontData.TIME_FLAT_H + LINE_GAP;
+        mTimeY = flatTop - FontData.TIME_FLAT_TOP;
+        mSecY = flatTop - FontData.SMALL_FLAT_TOP;
+
+        // The weekday cap top sits on the day digit top and the month baseline on the digit baseline (fixed font
+        // metrics, independent of accents and descenders).
+        var dayBottom = mTopLineY - LINE_GAP;
+        var dayTop = dayBottom - FontData.DAY_FLAT_H;
+        mDayY = dayTop - FontData.DAY_FLAT_TOP;
+        mWeekdayY = dayTop - FontData.LABEL_CAP_TOP;
+        mMonthY = dayBottom - FontData.LABEL_BASE;
+
+        var baseline = mBottomLineY + 1 + LABEL_TOP_GAP + FontData.LABEL_CAP_H;
+        mLabelY = baseline - FontData.LABEL_BASE;
+        mValueY = baseline + LABEL_VALUE_GAP - FontData.SMALL_FLAT_TOP;
+
+        // The remaining positions are computed with the settings and data on the next update.
+        mSeenRevision = -1;
     }
 
     function onShow() as Void {
-        mData.start();
+        if (mActive) {
+            mData.start();
+        }
         // Refresh minute data on the first update after returning to the face.
         mStamp = -1;
     }
@@ -131,20 +151,21 @@ class FaceView extends WatchUi.WatchFace {
     }
 
     function onEnterSleep() as Void {
-        mSleeping = true;
-        WatchUi.requestUpdate();
+        mData.stop();
+        setActive(false);
     }
 
     function onExitSleep() as Void {
-        mSleeping = false;
-        WatchUi.requestUpdate();
+        mData.start();
+        setActive(true);
     }
 
-    // Called from the delegate. The flag is never reset, so partial updates stay off until the face
-    // restarts; the next permitted full update removes the last partially drawn seconds.
-    function onPowerBudgetExceeded() as Void {
-        mPowerExceeded = true;
-        WatchUi.requestUpdate();
+    // Requests one update per mode change, only to show or hide the seconds without delay.
+    hidden function setActive(active) as Void {
+        mActive = active;
+        if (mShowSeconds) {
+            WatchUi.requestUpdate();
+        }
     }
 
     // Releases the Complications subscription (application stop).
@@ -153,9 +174,6 @@ class FaceView extends WatchUi.WatchFace {
     }
 
     function onUpdate(dc) as Void {
-        if (mTimeFont == null) {
-            loadFonts();
-        }
         if (mSeenRevision != mSettings.revision) {
             applySettings();
         }
@@ -164,36 +182,11 @@ class FaceView extends WatchUi.WatchFace {
         var stamp = clock.hour * 60 + clock.min;
         if (stamp != mStamp) {
             mStamp = stamp;
-            refreshMinute(clock);
+            refreshMinute(dc, clock);
         } else if (mData.takeChanged()) {
-            refreshValue();
+            refreshValue(dc, null);
         }
-
-        // Seconds are shown only while they stay current: high-power mode redraws every second, low-power
-        // mode only through partial updates. The space stays reserved, so hiding them never moves the time.
-        mSecVisible = mShowSecondsSetting && (!mSleeping || (mPartialSupported && !mPowerExceeded));
-
-        updateLayout(dc);
         draw(dc, clock.sec);
-    }
-
-    function onPartialUpdate(dc) as Void {
-        if (!mSecVisible || mPowerExceeded) {
-            return;
-        }
-        var sec = System.getClockTime().sec;
-        dc.setClip(mClipX, mClipY, mClipW, mClipH);
-        dc.setColor(mBackground, mBackground);
-        dc.fillRectangle(mClipX, mClipY, mClipW, mClipH);
-        drawSeconds(dc, sec);
-        dc.clearClip();
-    }
-
-    hidden function loadFonts() as Void {
-        mTimeFont = WatchUi.loadResource(Rez.Fonts.TimeFont);
-        mDayFont = WatchUi.loadResource(Rez.Fonts.DayFont);
-        mSmallFont = WatchUi.loadResource(Rez.Fonts.SmallFont);
-        mLabelFont = WatchUi.loadResource(Rez.Fonts.LabelFont);
     }
 
     hidden function applySettings() as Void {
@@ -204,34 +197,17 @@ class FaceView extends WatchUi.WatchFace {
         mTertiary = p[Config.ROLE_TERTIARY];
         mBackground = p[Config.ROLE_BACKGROUND];
         mTrack = p[Config.ROLE_TRACK];
-        mTertiaryLabelFont = labelFontFor(mTertiary);
-        mPrimaryLabelFont = labelFontFor(mPrimary);
         mShowRing = mSettings.showRing;
-        mShowSecondsSetting = mSettings.showSeconds;
+        mShowSeconds = mSettings.showSeconds;
         mField = mSettings.bottomField;
         mData.setField(mField);
+        layoutTime();
 
         // Force a full data and layout refresh on the current frame.
         mStamp = -1;
         mDateKey = -1;
         mLabelKey = -1;
-        mFieldValue = "";
-        mDirtyTime = true;
-        mDirtyDate = true;
-        mDirtyField = true;
-    }
-
-    // The MIP frame buffer has four levels per color channel, so an anti-aliased edge needs at least one level
-    // between the text and the background. Without it (e.g. dark gray on black) the partially covered pixels are
-    // lost and the thin label strokes break up; such colors use the solid variant with identical metrics.
-    hidden function labelFontFor(color as Number) {
-        for (var shift = 0; shift <= 16; shift += 8) {
-            var diff = ((color >> shift) & 0xFF) - ((mBackground >> shift) & 0xFF);
-            if (diff > 0x55 || diff < -0x55) {
-                return mLabelFont;
-            }
-        }
-        return WatchUi.loadResource(Rez.Fonts.LabelSolidFont);
+        mFieldValue = null;
     }
 
     hidden function loadString(id) as String {
@@ -239,7 +215,7 @@ class FaceView extends WatchUi.WatchFace {
     }
 
     // Once-per-minute refresh of time strings, date, battery and the data field.
-    hidden function refreshMinute(clock) as Void {
+    hidden function refreshMinute(dc, clock) as Void {
         var ds = System.getDeviceSettings();
         mStatute = ds.distanceUnits == System.UNIT_STATUTE;
 
@@ -265,7 +241,7 @@ class FaceView extends WatchUi.WatchFace {
             mMonthStr = loadString(monthId(month));
             mDecSep = loadString(Rez.Strings.DecSep);
             mThouSep = mDecSep.equals(",") ? " " : ",";
-            mDirtyDate = true;
+            layoutDate(dc);
         }
 
         // The label depends only on the field and the distance unit; it is not reloaded every minute.
@@ -273,30 +249,33 @@ class FaceView extends WatchUi.WatchFace {
         if (labelKey != mLabelKey) {
             mLabelKey = labelKey;
             mFieldLabel = mField == Config.FIELD_NONE ? "" : loadString(fieldLabelId(mField, mStatute));
-            mDirtyField = true;
+            mLabelX = mCx - dc.getTextWidthInPixels(mFieldLabel, mLabelFont) / 2;
         }
 
-        var battery = System.getSystemStats().battery;
-        var pct = (battery + 0.5).toNumber();
-        if (pct < 0) {
-            pct = 0;
-        } else if (pct > 100) {
-            pct = 100;
+        if (mShowRing) {
+            var pct = (System.getSystemStats().battery + 0.5).toNumber();
+            if (pct < 0) {
+                pct = 0;
+            } else if (pct > 100) {
+                pct = 100;
+            }
+            mBatteryPct = pct;
+            mRingEnd = (90 + pct * 18 / 5) % 360;
         }
-        mSweep = pct * 3.6;
 
-        refreshValue();
+        refreshValue(dc, ds);
         mData.takeChanged();
     }
 
-    hidden function refreshValue() as Void {
+    // The value is centered by its advance width; the position changes only with the text.
+    hidden function refreshValue(dc, deviceSettings) as Void {
         var value = "";
         if (mField != Config.FIELD_NONE) {
-            value = mData.valueText(mField, mStatute, mDecSep, mThouSep);
+            value = mData.valueText(mField, deviceSettings, mStatute, mDecSep, mThouSep);
         }
         if (!value.equals(mFieldValue)) {
             mFieldValue = value;
-            mDirtyField = true;
+            mValueX = mCx - dc.getTextWidthInPixels(value, mSmallFont) / 2;
         }
     }
 
@@ -363,69 +342,27 @@ class FaceView extends WatchUi.WatchFace {
         }
     }
 
-    hidden function updateLayout(dc) as Void {
-        var w = dc.getWidth();
-        var h = dc.getHeight();
-        if (w != mWidth || h != mHeight) {
-            mWidth = w;
-            mHeight = h;
-            mCx = w / 2;
-            mCy = h / 2;
-            mRingRadius = (w < h ? w : h) / 2 - RING_MARGIN;
-            // Equal gaps above and below the flat digit edges of the time.
-            var flatTop = mCy - FontData.TIME_FLAT_H / 2;
-            mTopLineY = flatTop - LINE_GAP - 1;
-            mBottomLineY = flatTop + FontData.TIME_FLAT_H + LINE_GAP;
-            mDirtyTime = true;
-            mDirtyDate = true;
-            mDirtyField = true;
-        }
-        if (mDirtyTime) {
-            layoutTime();
-            mDirtyTime = false;
-        }
-        if (mDirtyDate) {
-            layoutDate(dc);
-            mDirtyDate = false;
-        }
-        if (mDirtyField) {
-            layoutField(dc);
-            mDirtyField = false;
-        }
-    }
-
     // Fixed grid relative to the hour tens cell: [H][H][:][M][M] gap [s][s]. The group and the lines are
-    // centered on the union ink of all digits, so the result depends only on the seconds setting.
+    // centered on the union ink of all digits, so the result depends only on the seconds setting. The space of the
+    // seconds stays reserved in low-power mode, so hiding them never moves the time.
     hidden function layoutTime() as Void {
         var relMinX = 2 * FontData.TIME_CELL + FontData.TIME_COLON_ADV;
         var relSecX = relMinX + 2 * FontData.TIME_CELL + SEC_GAP;
         var left = FontData.TIME_INK_LEFT;
         var right;
-        if (mShowSecondsSetting) {
+        if (mShowSeconds) {
             right = relSecX + FontData.SMALL_CELL + FontData.SMALL_INK_RIGHT;
         } else {
             right = relMinX + FontData.TIME_CELL + FontData.TIME_INK_RIGHT;
         }
-        var width = right - left;
-        mLineW = width;
-        mLineX = mCx - width / 2;
+        mLineW = right - left;
+        mLineX = mCx - mLineW / 2;
         mTimeX = mLineX - left;
         mMinX = mTimeX + relMinX;
-
-        var flatTop = mCy - FontData.TIME_FLAT_H / 2;
-        mTimeY = flatTop - FontData.TIME_FLAT_TOP;
-
-        // Seconds share the flat top of the time; all seconds digits have the same vertical ink.
         mSecX = mTimeX + relSecX;
-        mSecY = flatTop - FontData.SMALL_FLAT_TOP;
-        mClipX = mSecX + FontData.SMALL_INK_LEFT - CLIP_PAD;
-        mClipY = flatTop - CLIP_PAD;
-        mClipW = FontData.SMALL_CELL + FontData.SMALL_INK_RIGHT - FontData.SMALL_INK_LEFT + 2 * CLIP_PAD;
-        mClipH = FontData.SMALL_FLAT_H + 2 * CLIP_PAD;
     }
 
-    // Day number left; weekday and month share a left edge. The weekday cap top sits on the digit top and
-    // the month baseline on the digit baseline (fixed font metrics, independent of accents and descenders).
+    // Day number left; weekday and month share a left edge.
     hidden function layoutDate(dc) as Void {
         var insetL = (mDay == 1 || (mDay >= 10 && mDay <= 19)) ? FontData.DAY_ONE_INK_INSET : FontData.DAY_INK_INSET;
         var insetR = mDay % 10 == 1 ? FontData.DAY_ONE_INK_INSET : FontData.DAY_INK_INSET;
@@ -434,100 +371,50 @@ class FaceView extends WatchUi.WatchFace {
         var moW = dc.getTextWidthInPixels(mMonthStr, mLabelFont);
         var labelW = wdW > moW ? wdW : moW;
         var start = mCx - (dayW + DATE_GAP + labelW) / 2;
-
-        var dayBottom = mTopLineY - LINE_GAP;
-        var dayTop = dayBottom - FontData.DAY_FLAT_H;
-
         mDayX = start - insetL;
-        mDayY = dayTop - FontData.DAY_FLAT_TOP;
         mLabelsX = start + dayW + DATE_GAP;
-        mWeekdayY = dayTop - FontData.LABEL_CAP_TOP;
-        mMonthY = dayBottom - FontData.LABEL_BASE;
     }
 
-    // Label and value are centered separately by their advance width. With the empty field both
-    // strings are empty and nothing is drawn.
-    hidden function layoutField(dc) as Void {
-        mValueX = mCx - dc.getTextWidthInPixels(mFieldValue, mSmallFont) / 2;
-        mLabelX = mCx - dc.getTextWidthInPixels(mFieldLabel, mLabelFont) / 2;
-        var baseline = mBottomLineY + 1 + LABEL_TOP_GAP + FontData.LABEL_CAP_H;
-        mLabelY = baseline - FontData.LABEL_BASE;
-        mValueY = baseline + LABEL_VALUE_GAP - FontData.SMALL_FLAT_TOP;
-    }
-
+    // Draws the complete face, grouped by color. The battery ring consists of two complementary arcs, so no part of
+    // it is drawn twice: the remaining capacity (primary) runs counter-clockwise from 12 o'clock to mRingEnd and the
+    // track covers the rest. Equal start and end angles draw a full circle (documented), used for 0 % and 100 %.
     hidden function draw(dc, sec) as Void {
-        dc.setColor(Graphics.COLOR_TRANSPARENT, mBackground);
+        dc.setColor(mTrack, mBackground);
         dc.clear();
-
-        if (mShowRing) {
-            drawRing(dc);
-        }
-
-        dc.setColor(mTrack, mTrack);
         dc.fillRectangle(mLineX, mTopLineY, mLineW, 1);
         dc.fillRectangle(mLineX, mBottomLineY, mLineW, 1);
-
-        // Text is drawn with a transparent background so overlapping line boxes never erase neighbors.
-        dc.setColor(mSecondary, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(mDayX, mDayY, mDayFont, mDayStr, Graphics.TEXT_JUSTIFY_LEFT);
-        dc.setColor(mTertiary, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(mLabelsX, mWeekdayY, mTertiaryLabelFont, mWeekdayStr, Graphics.TEXT_JUSTIFY_LEFT);
-        dc.setColor(mPrimary, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(mLabelsX, mMonthY, mPrimaryLabelFont, mMonthStr, Graphics.TEXT_JUSTIFY_LEFT);
-
-        dc.drawText(mTimeX, mTimeY, mTimeFont, mHourStr, Graphics.TEXT_JUSTIFY_LEFT);
-        dc.setColor(mSecondary, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(mMinX, mTimeY, mTimeFont, mMinStr, Graphics.TEXT_JUSTIFY_LEFT);
-
-        if (mSecVisible) {
-            drawSeconds(dc, sec);
-        }
-
-        if (mField != Config.FIELD_NONE) {
-            dc.setColor(mTertiary, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(mLabelX, mLabelY, mTertiaryLabelFont, mFieldLabel, Graphics.TEXT_JUSTIFY_LEFT);
-            dc.setColor(mSecondary, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(mValueX, mValueY, mSmallFont, mFieldValue, Graphics.TEXT_JUSTIFY_LEFT);
-        }
-    }
-
-    // Draws both digits separately from the tabular cell grid (no string allocation per second).
-    hidden function drawSeconds(dc, sec) as Void {
-        dc.setColor(mTertiary, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(mSecX, mSecY, mSmallFont, mDigits[sec / 10], Graphics.TEXT_JUSTIFY_LEFT);
-        dc.drawText(mSecX + FontData.SMALL_CELL, mSecY, mSmallFont, mDigits[sec % 10], Graphics.TEXT_JUSTIFY_LEFT);
-    }
-
-    // Track (derived track color) plus remaining capacity (primary), starting at 12 o'clock and running
-    // counter-clockwise. Every arc is split at 180 degrees so no call depends on how a full-circle sweep is
-    // interpreted.
-    hidden function drawRing(dc) as Void {
-        dc.setPenWidth(RING_WIDTH);
-        dc.setColor(mTrack, Graphics.COLOR_TRANSPARENT);
-        dc.drawArc(mCx, mCy, mRingRadius, Graphics.ARC_COUNTER_CLOCKWISE, 90, 270);
-        dc.drawArc(mCx, mCy, mRingRadius, Graphics.ARC_COUNTER_CLOCKWISE, 270, 90);
-
-        if (mSweep > 0) {
-            dc.setColor(mPrimary, Graphics.COLOR_TRANSPARENT);
-            if (mSweep >= 360) {
-                dc.drawArc(mCx, mCy, mRingRadius, Graphics.ARC_COUNTER_CLOCKWISE, 90, 270);
-                dc.drawArc(mCx, mCy, mRingRadius, Graphics.ARC_COUNTER_CLOCKWISE, 270, 90);
-            } else if (mSweep > 180) {
-                dc.drawArc(mCx, mCy, mRingRadius, Graphics.ARC_COUNTER_CLOCKWISE, 90, 270);
-                dc.drawArc(mCx, mCy, mRingRadius, Graphics.ARC_COUNTER_CLOCKWISE, 270, endAngle(mSweep));
-            } else {
-                dc.drawArc(mCx, mCy, mRingRadius, Graphics.ARC_COUNTER_CLOCKWISE, 90, endAngle(mSweep));
+        if (mShowRing) {
+            dc.setPenWidth(RING_WIDTH);
+            if (mBatteryPct < 100) {
+                dc.drawArc(mCx, mCy, mRingRadius, Graphics.ARC_COUNTER_CLOCKWISE, mRingEnd, 90);
             }
         }
-        dc.setPenWidth(1);
-    }
 
-    // End angle (degrees, 0 = 3 o'clock) of a counter-clockwise sweep that starts at 12 o'clock.
-    hidden function endAngle(sweep) {
-        var end = 90 + sweep;
-        if (end >= 360) {
-            end -= 360;
+        // Text is drawn with a transparent background so overlapping line boxes never erase neighbors.
+        dc.setColor(mPrimary, Graphics.COLOR_TRANSPARENT);
+        if (mShowRing && mBatteryPct > 0) {
+            dc.drawArc(mCx, mCy, mRingRadius, Graphics.ARC_COUNTER_CLOCKWISE, 90, mRingEnd);
         }
-        return end;
+        dc.drawText(mLabelsX, mMonthY, mLabelFont, mMonthStr, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(mTimeX, mTimeY, mTimeFont, mHourStr, Graphics.TEXT_JUSTIFY_LEFT);
+
+        var hasField = mField != Config.FIELD_NONE;
+        dc.setColor(mSecondary, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(mDayX, mDayY, mDayFont, mDayStr, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(mMinX, mTimeY, mTimeFont, mMinStr, Graphics.TEXT_JUSTIFY_LEFT);
+        if (hasField) {
+            dc.drawText(mValueX, mValueY, mSmallFont, mFieldValue, Graphics.TEXT_JUSTIFY_LEFT);
+        }
+
+        dc.setColor(mTertiary, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(mLabelsX, mWeekdayY, mLabelFont, mWeekdayStr, Graphics.TEXT_JUSTIFY_LEFT);
+        if (hasField) {
+            dc.drawText(mLabelX, mLabelY, mLabelFont, mFieldLabel, Graphics.TEXT_JUSTIFY_LEFT);
+        }
+        if (mActive && mShowSeconds) {
+            // Both digits separately from the tabular cell grid (no string allocation per second).
+            dc.drawText(mSecX, mSecY, mSmallFont, mDigits[sec / 10], Graphics.TEXT_JUSTIFY_LEFT);
+            dc.drawText(mSecX + FontData.SMALL_CELL, mSecY, mSmallFont, mDigits[sec % 10], Graphics.TEXT_JUSTIFY_LEFT);
+        }
     }
 }

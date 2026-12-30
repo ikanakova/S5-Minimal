@@ -36,20 +36,14 @@
 
         <!-- Connect IQ mobile app settings (resources/settings/settings.xml). -->
         <string id="MenuTheme">Color theme</string>
-        <string id="MenuLightBackground">White background (preset themes)</string>
         <string id="MenuField">Bottom field</string>
-        <string id="MenuSeconds">Seconds</string>
+        <string id="MenuSeconds">Seconds (active mode only)</string>
         <string id="MenuRing">Battery ring</string>
 
-        <string id="ThemeEnduro">Green</string>
-        <string id="ThemeFenix">Orange</string>
-        <string id="ThemeNeutral">Neutral</string>
-        <string id="ThemeCustom">Custom</string>
-
-        <string id="RolePrimary">Custom theme: primary color</string>
-        <string id="RoleSecondary">Custom theme: secondary color</string>
-        <string id="RoleTertiary">Custom theme: tertiary color</string>
-        <string id="RoleBackground">Custom theme: background</string>
+        <string id="ThemeGreen">Green</string>
+        <string id="ThemeOrange">Orange</string>
+        <string id="ThemeNeutralDark">Neutral Dark</string>
+        <string id="ThemeNeutralLight">Neutral Light</string>
 
         <string id="OptSteps">Steps</string>
         <string id="OptBodyBattery">Body Battery</string>
@@ -57,18 +51,5 @@
         <string id="OptDistance">Distance</string>
         <string id="OptNotifications">Notifications</string>
         <string id="OptNone">None</string>
-
-        <string id="Col1">Black</string>
-        <string id="Col2">Dark Gray</string>
-        <string id="Col3">Silver</string>
-        <string id="Col4">White</string>
-        <string id="Col5">Red</string>
-        <string id="Col7">Orange</string>
-        <string id="Col9">Yellow</string>
-        <string id="Col11">Yellow Green</string>
-        <string id="Col13">Green</string>
-        <string id="Col16">Cyan</string>
-        <string id="Col18">Blue</string>
-        <string id="Col23">Pink</string>
     </strings>
 </resources>

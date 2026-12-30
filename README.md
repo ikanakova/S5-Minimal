@@ -11,9 +11,10 @@ A minimalist digital watch face for Garmin watches with MIP displays, inspired b
 
 ## Features
 
-- 12/24-hour time, optional seconds, date and battery ring.
+- 12/24-hour time, date, battery ring and optional seconds, shown only while the watch face is active.
 - Configurable data field: Steps, Body Battery, Heart rate, Distance, Notifications or None.
-- Green, Orange and Neutral themes with optional white backgrounds, plus a Custom theme.
+- Four themes: Green, Orange, Neutral Dark and Neutral Light.
+- Energy-conscious design: one update per minute in low-power mode, no timers, sensor polling or background services.
 - English and Czech localization.
 - Settings via the Garmin Connect IQ mobile app.
 - No advertisements, telemetry or network communication. See [Privacy](PRIVACY.md).
@@ -22,10 +23,10 @@ A minimalist digital watch face for Garmin watches with MIP displays, inspired b
 
 | Device | Validation |
 |---|---|
-| Garmin Enduro 3 (primary) | Simulator regression |
-| Garmin fēnix 7 Pro | Simulator regression |
+| Garmin Enduro 3 (primary) | Simulator regression; 0.9.1 used on a physical watch |
+| Garmin fēnix 7 Pro | Simulator regression only |
 
-**Version 0.9.1 (beta)** is the current version. Physical-device validation is still in progress. A stable 1.0.0 release is planned after hardware validation.
+**Version 0.9.2 (beta)** is the current version. Physical-device validation and battery measurements are still in progress. A stable 1.0.0 release is planned after hardware validation.
 
 **Connect IQ Store:** S5 Minimal (Beta) — link to be added when available.
 

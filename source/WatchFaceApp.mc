@@ -12,7 +12,7 @@ class WatchFaceApp extends Application.AppBase {
 
     function getInitialView() {
         mView = new FaceView(mSettings);
-        return [mView, new FaceDelegate(mView)];
+        return [mView];
     }
 
     // Settings edited in the Connect IQ mobile app; the view applies the new revision on its next update.

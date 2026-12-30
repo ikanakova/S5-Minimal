@@ -4,7 +4,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
-### 0.9.1 — public beta update (publication pending)
+### 0.9.2 — energy efficiency and simplification (publication pending)
+
+#### Changed
+
+- Seconds are shown only while the watch face is active, for example after a wrist gesture, and hidden in low-power mode. They can still be switched off completely. Active mode is not strictly tied to the backlight.
+- Four fixed themes replace the previous presets and the Custom theme: Green (default), Orange, Neutral Dark and Neutral Light.
+- Saved settings are converted once: white backgrounds become Neutral Light, Custom colors matching a dark theme become that theme and other Custom configurations become Green.
+- Less recurring work: no code runs between the minute updates in low-power mode, the battery ring is drawn without overlapping arcs, and layout and data are no longer checked or read repeatedly. The appearance is unchanged. Real battery consumption has not been measured yet.
+
+#### Removed
+
+- The Custom theme, its four color settings and the separate white background setting.
+- Partial updates (`onPartialUpdate`) and the related power-budget handling.
+- The `label-solid` font. It was needed only for color combinations that can no longer be selected.
+
+#### Validation
+
+- Targeted simulator tests on both devices. The new version has not yet been verified on a physical watch.
+
+### 0.9.1 — public beta update
 
 #### Changed
 
@@ -23,7 +42,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 #### Validation
 
 - Simulator only: a regression of 116 scenarios per device before the color changes, followed by targeted tests of the colors, saved settings and rendering. One known check on fēnix 7 Pro still fails; it concerns an unspecified distance between the date and the battery ring and is unchanged from 0.9.0.
-- The new colors and the corrected labels have not yet been verified on a physical watch.
+- Physical Enduro 3 testing confirmed that the corrected Dark Gray labels remain readable, including after a restart. The Green theme was also tested on the watch. Physical verification on fēnix 7 Pro remains pending.
 
 ### 0.9.0 — first public beta
 

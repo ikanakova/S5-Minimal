@@ -3,8 +3,8 @@
 // Development tool only; dependency-free (see ttf.js, png.js). Not compiled into the application.
 //
 // Usage: node generate-fonts.js --only label      (writes only the listed fonts, comma separated, no duplicates;
-//                                                  never writes fonts.xml, even when all fonts are listed)
-//        node generate-fonts.js --all             (writes all fonts and fonts.xml)
+//                                                  never writes fonts.xml, even when all four fonts are listed)
+//        node generate-fonts.js --all             (writes all four fonts and fonts.xml)
 //        node generate-fonts.js --check           (strictly read-only; report on stdout only)
 // Options: --project <dir>   project root (default: the parent directory of this script)
 //          --fonts <dir>     directory with the TTF inputs (default: the fonts directory next to this script)
@@ -27,9 +27,6 @@
 //
 // Digits use a tabular cell: every digit gets the same advance and its real outline is centered
 // (sub-pixel) in that cell, so glyph shapes are not distorted.
-//
-// label-solid is the label font reduced to fully opaque pixels, with the same atlas layout and metrics. The
-// watch face uses it for colors that leave no MIP level for anti-aliased edges (see FaceView.labelFontFor).
 
 const fs = require('fs');
 const path = require('path');
@@ -49,7 +46,7 @@ const APPROVED_TTF = {
   'SairaExtraCondensed-Light.ttf': 'c0084b0e163ec7369938d6e5122d648aa719b902029728da953b78de11845856',
 };
 
-const FONT_NAMES = ['time', 'day', 'small', 'label', 'label-solid'];
+const FONT_NAMES = ['time', 'day', 'small', 'label'];
 const usage = () => {
   console.error('Usage: node generate-fonts.js (--only <name[,name]> | --all | --check) [--project <dir>] [--fonts <dir>] [--report <file>]');
   process.exit(2);
@@ -80,7 +77,7 @@ for (const n of selected) if (!FONT_NAMES.includes(n)) { console.error('Unknown 
 }
 const CHECK = args[0] === '--check';
 if (CHECK && opts.report) usage();
-// fonts.xml is written only in explicit --all mode; --only never writes it, even with all fonts listed.
+// fonts.xml is written only in explicit --all mode; --only never writes it, even with all four fonts listed.
 const WRITE_FONTS_XML = args[0] === '--all';
 
 const PROJECT = opts.project;
@@ -137,9 +134,6 @@ const MARGIN = 6;
 const ATLAS_W = 256;
 const ATLAS_PAD = 2;
 const VISIBLE_ALPHA = 128; // pixels at >= 50% coverage define the "visible" edge used for alignment
-// Minimum coverage (1/3) of an opaque pixel in a solid font. At 50% many thin label strokes break up because
-// their coverage is split between two pixel columns.
-const SOLID_ALPHA = 85;
 
 // Verification report
 const rep = [];
@@ -186,7 +180,6 @@ const SPECS = [
   { name: 'day', resId: 'DayFont', constName: 'DAY', ttf: 'SairaExtraCondensed-Light.ttf', chars: '0123456789', refChar: '1', refH: 40, tabular: true },
   { name: 'small', resId: 'SmallFont', constName: 'SMALL', ttf: 'SairaExtraCondensed-Light.ttf', chars: '0123456789 ,.-', refChar: '1', refH: 30, tabular: true },
   { name: 'label', resId: 'LabelFont', constName: 'LABEL', ttf: 'SairaCondensed-Regular.ttf', chars: labelChars, refChar: 'H', refH: 13, tabular: false },
-  { name: 'label-solid', resId: 'LabelSolidFont', constName: 'LABEL', ttf: 'SairaCondensed-Regular.ttf', chars: labelChars, refChar: 'H', refH: 13, tabular: false, solid: true },
 ];
 
 function bounds(contours) {
@@ -266,8 +259,7 @@ function buildFont(spec) {
   const rgba = new Uint8Array(ATLAS_W * atlasH * 4);
   for (const g of inked) {
     for (let r = 0; r < g.ah; r++) for (let c = 0; c < g.aw; c++) {
-      const cov = g.alpha[(g.rect.r0 + r) * g.W + g.rect.c0 + c];
-      const a = spec.solid ? (cov >= SOLID_ALPHA ? 255 : 0) : cov;
+      const a = g.alpha[(g.rect.r0 + r) * g.W + g.rect.c0 + c];
       const o = ((g.ay + r) * ATLAS_W + g.ax + c) * 4;
       rgba[o] = a; rgba[o + 1] = a; rgba[o + 2] = a; rgba[o + 3] = a; // coverage in color AND alpha
     }
@@ -275,7 +267,7 @@ function buildFont(spec) {
   const png = encodePng(ATLAS_W, atlasH, rgba);
 
   const lines = [
-    `info face="${spec.name}" size=${Math.round(1000 * scale * 1000 / 1000)} bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=${spec.solid ? 0 : 1} aa=${spec.solid ? 0 : 1} padding=0,0,0,0 spacing=0,0 outline=0`,
+    `info face="${spec.name}" size=${Math.round(1000 * scale * 1000 / 1000)} bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=0,0 outline=0`,
     `common lineHeight=${lineHeight} base=${base} scaleW=${ATLAS_W} scaleH=${atlasH} pages=1 packed=0`,
     `page id=0 file="${spec.name}.png"`,
     `chars count=${glyphs.length}`,
@@ -452,7 +444,7 @@ function verifyFontFiles(b) {
   return fnt;
 }
 
-const fontsXml = () => '<fonts>\n' + built.map((b) => `    <font id="${b.spec.resId}" filename="${b.spec.name}.fnt" antialias="${!b.spec.solid}" />`).join('\n') + '\n</fonts>\n';
+const fontsXml = () => '<fonts>\n' + built.map((b) => `    <font id="${b.spec.resId}" filename="${b.spec.name}.fnt" antialias="true" />`).join('\n') + '\n</fonts>\n';
 
 // Fonts that are not selected must be reproduced unchanged (determinism check, nothing written).
 rep.push('\nOutput files:');
@@ -479,7 +471,7 @@ if (!WRITE_FONTS_XML) {
       if (e.length !== 1) fail(`fonts.xml: expected one entry for ${b.spec.resId}, found ${e.length}`);
       else {
         if (e[0].filename !== `${b.spec.name}.fnt`) fail(`fonts.xml: ${b.spec.resId} filename="${e[0].filename}", expected "${b.spec.name}.fnt"`);
-        if (e[0].antialias !== String(!b.spec.solid)) fail(`fonts.xml: ${b.spec.resId} antialias="${e[0].antialias}", expected "${!b.spec.solid}"`);
+        if (e[0].antialias !== 'true') fail(`fonts.xml: ${b.spec.resId} antialias="${e[0].antialias}", expected "true"`);
       }
     }
     for (const e of entries) {
