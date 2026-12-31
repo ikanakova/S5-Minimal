@@ -23,13 +23,13 @@ The watch face accesses a limited set of device information for its display feat
 | Steps, daily distance | `ActivityMonitor.getInfo()` | Steps and distance fields |
 | Body Battery, heart rate | `Complications` (system complications) | Body Battery and heart rate fields |
 
-- Body Battery and heart rate are read only when that field is selected. The application subscribes to change notifications for the selected value only in active mode. In low-power mode, the selected value is read once per minute without a subscription. This uses the `ComplicationSubscriber` permission, which is the only permission declared in `manifest.xml`.
-- **Battery level and distance units**: the battery level is read only when the battery ring is enabled. The distance-unit preference may be read even when no distance field is selected. These values are used only for the display and are not stored or transmitted.
+- Body Battery and heart rate are read only when that field is selected. The application subscribes to change notifications for the selected value only. This uses the `ComplicationSubscriber` permission, which is the only permission declared in `manifest.xml`.
+- **Battery level and distance units**: the battery level and the distance-unit preference may be read even when the corresponding display elements are disabled, for example when the battery ring is turned off or no distance field is selected. These values are used only for the display and are not stored or transmitted.
 - **Notifications**: only the number of notifications is read. The watch face does not access notification contents, senders or applications.
 
 ## Settings
 
-Settings (theme, bottom field, seconds and battery ring) are defined in `resources/settings/settings.xml` and stored as application properties on the watch. The watch face reads them and converts settings stored by an older version once. They contain display preferences and no personal information.
+Settings (theme, bottom field, seconds mode and battery ring) are defined in `resources/settings/settings.xml` and stored as application properties on the watch. The watch face reads them and converts settings stored by an older version once. They contain display preferences and no personal information.
 
 ## Garmin platform services
 

@@ -6,7 +6,7 @@ import Toybox.Lang;
 // in onSettingsChanged(). The watch face only reads them and works without a connected phone.
 class AppSettings {
     var bottomField = Config.FIELD_STEPS;
-    var showSeconds = true;
+    var secondsMode = Config.SECONDS_ACTIVE;
     var showRing = true;
 
     // Colors of the selected theme, indexed by Config.ROLE_*.
@@ -22,7 +22,7 @@ class AppSettings {
     function load() as Void {
         palette = Config.themeColors(loadTheme());
         bottomField = readNumber("BottomField", Config.FIELD_STEPS, 0, Config.FIELD_COUNT - 1);
-        showSeconds = readBoolean("ShowSeconds", true);
+        secondsMode = loadSecondsMode();
         showRing = readBoolean("ShowRing", true);
         revision += 1;
     }
@@ -48,6 +48,20 @@ class AppSettings {
             store("LightBackground", false);
         }
         return theme;
+    }
+
+    // Returns the seconds mode. Seconds switched off up to 0.9.2 (ShowSeconds) are converted and stored once; the
+    // former setting then returns to its default, so it never overrides a mode selected later.
+    hidden function loadSecondsMode() as Number {
+        var mode = readNumber("SecondsMode", Config.SECONDS_ACTIVE, Config.SECONDS_OFF, Config.SECONDS_ALWAYS);
+        if (!readBoolean("ShowSeconds", true)) {
+            if (mode == Config.SECONDS_ACTIVE) {
+                mode = Config.SECONDS_OFF;
+                store("SecondsMode", mode);
+            }
+            store("ShowSeconds", true);
+        }
+        return mode;
     }
 
     // Replacement of the former Custom theme: a white background becomes Neutral Light, the exact colors of a dark

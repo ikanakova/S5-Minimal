@@ -37,7 +37,7 @@
         <!-- Connect IQ mobile app settings (resources/settings/settings.xml). -->
         <string id="MenuTheme">Color theme</string>
         <string id="MenuField">Bottom field</string>
-        <string id="MenuSeconds">Seconds (active mode only)</string>
+        <string id="MenuSeconds">Seconds</string>
         <string id="MenuRing">Battery ring</string>
 
         <string id="ThemeGreen">Green</string>
@@ -51,5 +51,9 @@
         <string id="OptDistance">Distance</string>
         <string id="OptNotifications">Notifications</string>
         <string id="OptNone">None</string>
+
+        <string id="OptSecondsOff">Off</string>
+        <string id="OptSecondsActive">Active mode only</string>
+        <string id="OptSecondsAlways">Always</string>
     </strings>
 </resources>

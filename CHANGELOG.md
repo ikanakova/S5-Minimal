@@ -4,7 +4,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
-### 0.9.2 — energy efficiency and simplification (publication pending)
+### 0.9.3 — seconds modes and stable seconds (publication pending)
+
+#### Added
+
+- Three seconds modes instead of the on/off setting: Off, Active mode only (default) and Always. Always also shows seconds in low-power mode and may increase battery consumption. If it is selected while the watch face is running, seconds appear in low-power mode after the next start of the watch face.
+
+#### Changed
+
+- Saved settings are converted once: seconds that were off stay off, seconds that were on become Active mode only.
+- Active mode only and Off still run no code between the minute updates in low-power mode.
+
+#### Fixed
+
+- Seconds could appear on their own and stay frozen when the watch returned to low-power mode without telling the watch face, for example after a notification. They now appear only after a reported wake-up or once the display is seen to update every second.
+
+#### Known limitations
+
+- Active mode is controlled by the watch and is not strictly tied to the backlight. Some watches do not report a wrist gesture to watch faces while the gesture backlight is off, and can also become active without any user action. Seconds follow what the watch reports.
+
+#### Validation
+
+- Targeted simulator tests on both devices, including missing, delayed, repeated and unexpected system notifications. The new version has not yet been verified on a physical watch.
+
+### 0.9.2 — energy efficiency and simplification
 
 #### Changed
 
@@ -24,7 +47,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Targeted simulator tests on both devices. The new version has not yet been verified on a physical watch.
 
 ### 0.9.1 — public beta update
-
 #### Changed
 
 - The Olive theme is replaced by Green, which is now the default. Installations using Olive switch to Green automatically.
@@ -42,7 +64,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 #### Validation
 
 - Simulator only: a regression of 116 scenarios per device before the color changes, followed by targeted tests of the colors, saved settings and rendering. One known check on fēnix 7 Pro still fails; it concerns an unspecified distance between the date and the battery ring and is unchanged from 0.9.0.
-- Physical Enduro 3 testing confirmed that the corrected Dark Gray labels remain readable, including after a restart. The Green theme was also tested on the watch. Physical verification on fēnix 7 Pro remains pending.
+- The new colors and the corrected labels have not yet been verified on a physical watch.
 
 ### 0.9.0 — first public beta
 

@@ -11,24 +11,29 @@ A minimalist digital watch face for Garmin watches with MIP displays, inspired b
 
 ## Features
 
-- 12/24-hour time, date, battery ring and optional seconds, shown only while the watch face is active.
+- 12/24-hour time, date and battery ring.
+- Three seconds modes: Off, Active mode only (default) and Always.
 - Configurable data field: Steps, Body Battery, Heart rate, Distance, Notifications or None.
 - Four themes: Green, Orange, Neutral Dark and Neutral Light.
-- Energy-conscious design: one update per minute in low-power mode, no timers, sensor polling or background services.
+- Energy-conscious design: one update per minute in low-power mode unless seconds are set to Always, no timers, sensor polling or background services.
 - English and Czech localization.
 - Settings via the Garmin Connect IQ mobile app.
 - No advertisements, telemetry or network communication. See [Privacy](PRIVACY.md).
+
+### Seconds modes
+
+- **Off:** seconds are hidden.
+- **Active mode only:** seconds are shown in active mode. This mode is controlled by the watch, not by the backlight; gestures, buttons and touch may not reliably activate it, and seconds may appear without user interaction.
+- **Always:** seconds are also updated in low-power mode and may increase battery consumption. After selecting Always, restart the watch face to enable low-power seconds. Restarting after leaving Always also removes the unused partial-update callback.
 
 ## Compatibility
 
 | Device | Validation |
 |---|---|
-| Garmin Enduro 3 (primary) | Simulator regression; 0.9.1 used on a physical watch |
+| Garmin Enduro 3 (primary) | Simulator regression; versions 0.9.1 and 0.9.2 tested on a physical watch |
 | Garmin fēnix 7 Pro | Simulator regression only |
 
-**Version 0.9.2 (beta)** is the current version. Physical-device validation and battery measurements are still in progress. A stable 1.0.0 release is planned after hardware validation.
-
-**Connect IQ Store:** S5 Minimal (Beta) — link to be added when available.
+**Version 0.9.3 (beta)** has been tested in the simulator. Physical-device validation of this version and battery measurements are still pending. A stable 1.0.0 release is planned after hardware validation.
 
 ## Documentation
 

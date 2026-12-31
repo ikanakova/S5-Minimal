@@ -11,6 +11,10 @@ class WatchFaceApp extends Application.AppBase {
     }
 
     function getInitialView() {
+        if (mSettings.secondsMode == Config.SECONDS_ALWAYS) {
+            mView = new AlwaysSecondsView(mSettings);
+            return [mView, new FaceDelegate(mView)];
+        }
         mView = new FaceView(mSettings);
         return [mView];
     }

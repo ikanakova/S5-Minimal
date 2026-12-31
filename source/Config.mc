@@ -18,6 +18,11 @@ module Config {
     const FIELD_NOTIFICATIONS = 5;
     const FIELD_COUNT = 6;
 
+    // Seconds: hidden, shown only in active (high-power) mode, or shown also in low-power mode.
+    const SECONDS_OFF = 0;
+    const SECONDS_ACTIVE = 1;
+    const SECONDS_ALWAYS = 2;
+
     const ROLE_PRIMARY = 0;
     const ROLE_SECONDARY = 1;
     const ROLE_TERTIARY = 2;

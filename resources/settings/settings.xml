@@ -19,8 +19,12 @@
                 <listEntry value="4">@Strings.OptNone</listEntry>
             </settingConfig>
         </setting>
-        <setting propertyKey="@Properties.ShowSeconds" title="@Strings.MenuSeconds">
-            <settingConfig type="boolean"/>
+        <setting propertyKey="@Properties.SecondsMode" title="@Strings.MenuSeconds">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.OptSecondsOff</listEntry>
+                <listEntry value="1">@Strings.OptSecondsActive</listEntry>
+                <listEntry value="2">@Strings.OptSecondsAlways</listEntry>
+            </settingConfig>
         </setting>
         <setting propertyKey="@Properties.ShowRing" title="@Strings.MenuRing">
             <settingConfig type="boolean"/>

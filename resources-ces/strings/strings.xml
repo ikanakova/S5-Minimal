@@ -33,7 +33,7 @@
 
         <string id="MenuTheme">Barevné téma</string>
         <string id="MenuField">Spodní pole</string>
-        <string id="MenuSeconds">Sekundy (jen v aktivním režimu)</string>
+        <string id="MenuSeconds">Sekundy</string>
         <string id="MenuRing">Kruh baterie</string>
 
         <string id="ThemeGreen">Zelené</string>
@@ -47,5 +47,9 @@
         <string id="OptDistance">Vzdálenost</string>
         <string id="OptNotifications">Oznámení</string>
         <string id="OptNone">Prázdné</string>
+
+        <string id="OptSecondsOff">Vypnuté</string>
+        <string id="OptSecondsActive">Pouze v aktivním režimu</string>
+        <string id="OptSecondsAlways">Stále</string>
     </strings>
 </resources>
